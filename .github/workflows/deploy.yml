@@ -26,16 +26,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-
       - name: Install Flet
         run: pip install -r requirements.txt
 
       - name: Build Flet web app
-        run: flet build web --base-url "/${{ github.event.repository.name }}/"
+        env:
+          CI: "true"
+          FLET_CLI_NO_RICH_OUTPUT: "1"
+        run: echo "y" | flet build web -v --base-url "/${{ github.event.repository.name }}/"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
